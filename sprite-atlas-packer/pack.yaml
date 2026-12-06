@@ -1,0 +1,32 @@
+name: sprite-atlas-packer
+version: 1.0.0
+category: xr-games
+summary: "Pack many sprite PNGs into one texture atlas plus a JSON frame map that Phaser and PixiJS load directly (shelf packing, padding, power-of-two)"
+needs:
+  env: []
+  tools: [python3, Pillow]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec."
+status: tested
+public_candidate: true
+level: L2
+outcome_id: sprite-atlas
+routes:
+  - id: local-pillow
+    cost: free
+    run: "python3 code/pack_atlas.py frames out/atlas"
+    needs: {tools: [python3]}
+outcome: "Pack many sprite PNGs into one texture atlas plus a JSON frame map that Phaser and PixiJS load directly (shelf packing, padding, power-of-two)"
+inputs: "see spec/SPEC.md"
+tools: "python3, Pillow"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+verification: "outcome/checks.yaml"
+evidence: "outcome/results.json (run r_7e4c25ee9c, route local-pillow, 2026-12-04; 1 checks passed)"
+reliability: "1/1"
+cost: "measured: ~0.36s local compute per run, API $0 (free route local-pillow)"
+compatibility: "Python 3.9+ with Pillow 10+"
+paid_required: false
+own_route: local-pillow
+authored_by: agent:content

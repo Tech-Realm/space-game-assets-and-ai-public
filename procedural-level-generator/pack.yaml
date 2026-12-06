@@ -1,0 +1,32 @@
+name: procedural-level-generator
+version: 1.0.0
+category: xr-games
+summary: "Generate dungeon/room levels procedurally (BSP rooms + corridors) from a seed, export Tiled-compatible JSON, and verify every floor tile is reachable"
+needs:
+  env: []
+  tools: [python3]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec."
+status: tested
+public_candidate: true
+level: L2
+outcome_id: level-gen
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/levelgen.py --seed 42 --out level.json"
+    needs: {tools: [python3]}
+outcome: "Generate dungeon/room levels procedurally (BSP rooms + corridors) from a seed, export Tiled-compatible JSON, and verify every floor tile is reachable"
+inputs: "see spec/SPEC.md"
+tools: "python3"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+verification: "outcome/checks.yaml"
+evidence: "outcome/results.json (run r_aefc675c01, route local-python, 2026-12-04; 2 checks passed)"
+reliability: "1/1"
+cost: "measured: ~1.01s local compute per run, API $0 (free route local-python)"
+compatibility: "Python 3.9+ (stdlib only)"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

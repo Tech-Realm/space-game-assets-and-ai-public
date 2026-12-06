@@ -1,0 +1,41 @@
+name: game-sprite-cutout
+version: 1.0.0
+category: xr-games
+summary: "Turn a generated image on a flat background into a clean game sprite: background removed, trimmed, optional pixel-art downscale and palette, padded to a power of two"
+needs:
+  env: []
+  tools: [python3, Pillow]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec."
+status: tested
+public_candidate: true
+level: L2
+outcome_id: game-sprite
+routes:
+  - id: mflux
+    cost: local
+    run: "mflux-generate --model schnell --prompt \"...\" --output raw.png"
+    needs: {tools: [mflux-generate]}
+  - id: local-pillow
+    cost: free
+    run: "python3 code/sprite_cutout.py raw.png sprite.png"
+    needs: {tools: [python3]}
+  - id: codex-image
+    cost: subscription
+    run: "~/gen-image.sh \"<prompt>, flat magenta #FF00FF background\" raw.png"
+    needs: {tools: [codex]}
+    note: "Codex image generation on the ChatGPT plan; no OPENAI_API_KEY"
+outcome: "Turn a generated image on a flat background into a clean game sprite: background removed, trimmed, optional pixel-art downscale and palette, padded to a power of two"
+inputs: "see spec/SPEC.md"
+tools: "python3, Pillow"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+verification: "outcome/checks.yaml"
+evidence: "outcome/results.json (run r_40e35280b3, route codex-image, 2026-12-04; 2 checks passed)"
+reliability: "1/1"
+cost: "measured: ~0.86s local compute per run, API $0 (free route codex-image)"
+compatibility: "Python 3.9+ with Pillow 10+"
+paid_required: false
+own_route: mflux
+authored_by: agent:content

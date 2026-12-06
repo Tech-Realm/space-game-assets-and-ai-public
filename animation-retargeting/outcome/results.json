@@ -1,0 +1,96 @@
+{
+  "1.0.0": {
+    "at": "2026-12-04",
+    "cost": {
+      "api_usd": null,
+      "compute_secs_avg": 4.41
+    },
+    "env": "darwin-a8f040c2",
+    "failed": [],
+    "history": [
+      {
+        "at": "2026-12-04T00:37:19",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_a120cf704b",
+        "secs": 4.23
+      },
+      {
+        "at": "2026-12-04T10:12:49",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_2eba175c56",
+        "secs": 7.53
+      },
+      {
+        "at": "2026-12-04T17:57:43",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_daaad0cd17",
+        "secs": 2.81
+      },
+      {
+        "at": "2026-12-04T17:57:45",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_512c0be119",
+        "secs": 1.92
+      },
+      {
+        "at": "2026-12-04T17:57:47",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_aa419eb621",
+        "secs": 2.38
+      },
+      {
+        "at": "2026-12-04T18:09:23",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_c58a0a2f99",
+        "secs": 7.98
+      },
+      {
+        "at": "2026-12-04T18:09:28",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_2919ab409b",
+        "secs": 5.17
+      },
+      {
+        "at": "2026-12-04T18:09:31",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-blender",
+        "run": "r_693e413f4c",
+        "secs": 3.22
+      }
+    ],
+    "inputs": "default",
+    "ok": true,
+    "passed": 1,
+    "reliability": {
+      "ok": 8,
+      "total": 8
+    },
+    "route": "local-blender",
+    "run": "r_693e413f4c",
+    "secs": 3.22,
+    "total": 1
+  }
+}

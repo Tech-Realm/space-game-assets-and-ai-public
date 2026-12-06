@@ -1,0 +1,16 @@
+# Run with the pack folder as the working directory.
+checks:
+  - name: cutout-clean
+    description: "synthetic generated image -> transparent, trimmed, power-of-two sprite with no key colour left"
+    run: "mkdir -p out && python3 code/make_fixture.py out/raw.png && python3 code/sprite_cutout.py out/raw.png out/sprite.png && python3 code/verify_sprite.py out/sprite.png"
+    expect_exit: 0
+    expect_regex: "SPRITE \\d+x\\d+[\\s\\S]*SPRITE OK"
+    timeout: 120
+  - name: pixel-art-mode
+    description: "pixel-art downscale to 64 px with a 16-colour palette still verifies"
+    run: "mkdir -p out && python3 code/make_fixture.py out/raw.png && python3 code/sprite_cutout.py out/raw.png out/px.png --pixel 64 --colors 16 && python3 code/verify_sprite.py out/px.png"
+    expect_exit: 0
+    expect_regex: "SPRITE 64x64[\\s\\S]*SPRITE OK"
+    timeout: 120
+rubric:
+  - "On a real Codex-generated sprite: no halo at normal zoom."

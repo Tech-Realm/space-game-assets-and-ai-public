@@ -1,0 +1,10 @@
+# Run with the pack folder as the working directory.
+checks:
+  - name: pack-40-frames
+    description: "40 synthetic frames packed: no overlaps, all inside, POT"
+    run: "rm -rf out && python3 code/make_frames.py out/frames 40 && python3 code/pack_atlas.py out/frames out/atlas && python3 code/verify_atlas.py out/atlas.json"
+    expect_exit: 0
+    expect_regex: "ATLAS \\d+x\\d+ frames=40[\\s\\S]*ATLAS OK"
+    timeout: 120
+rubric:
+  - "Atlas loads in game-dev-web/phaser-game-skeleton with `this.load.atlas`."

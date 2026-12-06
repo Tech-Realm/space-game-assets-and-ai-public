@@ -1,0 +1,14 @@
+# Run with the pack folder as the working directory.
+checks:
+  - name: raw-does-not-tile
+    description: "the synthetic source fails the seam test (the test can fail)"
+    run: "mkdir -p out && python3 code/make_fixture.py out/raw.png && python3 -c \"from PIL import Image; Image.open('out/raw.png').resize((512,512)).save('out/raw512.png')\" && python3 code/tile_check.py out/raw512.png"
+    expect_exit: 1
+    expect_regex: "TILE FAIL"
+    timeout: 120
+  - name: tiled-passes
+    description: "after make_tileable the texture tiles"
+    run: "mkdir -p out && python3 code/make_fixture.py out/raw.png && python3 code/make_tileable.py out/raw.png out/tile.png --size 512 && python3 code/tile_check.py out/tile.png"
+    expect_exit: 0
+    expect_regex: "TILE 512x512[\\s\\S]*TILE OK"
+    timeout: 120

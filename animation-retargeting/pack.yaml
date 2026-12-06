@@ -1,0 +1,32 @@
+name: animation-retargeting
+version: 1.0.0
+category: xr-games
+summary: "Retarget an animation from one armature to another in Blender headless (bone-name map, bake, pose verified at mid-clip) and export an animated, skinned GLB"
+needs:
+  env: []
+  tools: [blender, python3]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec."
+status: tested
+public_candidate: true
+level: L2
+outcome_id: anim-retarget
+routes:
+  - id: local-blender
+    cost: free
+    run: "blender -b rig.blend --python code/retarget.py -- out.glb --src A --tgt B"
+    needs: {tools: [blender]}
+outcome: "Retarget an animation from one armature to another in Blender headless (bone-name map, bake, pose verified at mid-clip) and export an animated, skinned GLB"
+inputs: "see spec/SPEC.md"
+tools: "blender, python3"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+verification: "outcome/checks.yaml"
+evidence: "outcome/results.json (run r_a120cf704b, route local-blender, 2026-12-04; 1 checks passed)"
+reliability: "1/1"
+cost: "measured: ~4.23s local compute per run, API $0 (free route local-blender)"
+compatibility: "Blender 4.2+ (tested 5.2.2 LTS)"
+paid_required: false
+own_route: local-blender
+authored_by: agent:content

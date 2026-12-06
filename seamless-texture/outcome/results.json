@@ -1,0 +1,96 @@
+{
+  "1.0.0": {
+    "at": "2026-12-04",
+    "cost": {
+      "api_usd": null,
+      "compute_secs_avg": 1.16
+    },
+    "env": "darwin-a8f040c2",
+    "failed": [],
+    "history": [
+      {
+        "at": "2026-12-04T00:37:14",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "codex-image",
+        "run": "r_a184e89053",
+        "secs": 0.59
+      },
+      {
+        "at": "2026-12-04T10:12:47",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "local-pillow",
+        "run": "r_29dbf8eed7",
+        "secs": 1.18
+      },
+      {
+        "at": "2026-12-04T17:57:54",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "mflux",
+        "run": "r_7a300dbf64",
+        "secs": 1.39
+      },
+      {
+        "at": "2026-12-04T17:57:55",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "mflux",
+        "run": "r_454ce3b849",
+        "secs": 1.17
+      },
+      {
+        "at": "2026-12-04T17:57:56",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "mflux",
+        "run": "r_451db7bffc",
+        "secs": 1.52
+      },
+      {
+        "at": "2026-12-04T18:09:32",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "mflux",
+        "run": "r_44eee82240",
+        "secs": 1.07
+      },
+      {
+        "at": "2026-12-04T18:09:33",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "mflux",
+        "run": "r_5b70900aaa",
+        "secs": 1.12
+      },
+      {
+        "at": "2026-12-04T18:09:35",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "mflux",
+        "run": "r_8b66b88be5",
+        "secs": 1.26
+      }
+    ],
+    "inputs": "default",
+    "ok": true,
+    "passed": 2,
+    "reliability": {
+      "ok": 8,
+      "total": 8
+    },
+    "route": "mflux",
+    "run": "r_8b66b88be5",
+    "secs": 1.26,
+    "total": 2
+  }
+}

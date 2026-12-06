@@ -1,0 +1,32 @@
+name: procedural-game-sfx
+version: 1.0.0
+category: xr-games
+summary: "Generate game sound effects (coin, jump, laser, explosion, hit, power-up) procedurally as WAV files with seeds, so they are royalty-free and reproducible"
+needs:
+  env: []
+  tools: [python3]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: "Our own code and spec."
+status: tested
+public_candidate: true
+level: L2
+outcome_id: game-sfx
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/sfx.py out/sfx --seed 1"
+    needs: {tools: [python3]}
+outcome: "Generate game sound effects (coin, jump, laser, explosion, hit, power-up) procedurally as WAV files with seeds, so they are royalty-free and reproducible"
+inputs: "see spec/SPEC.md"
+tools: "python3"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+verification: "outcome/checks.yaml"
+evidence: "outcome/results.json (run r_1e83756f9f, route local-python, 2026-12-04; 2 checks passed)"
+reliability: "1/1"
+cost: "measured: ~0.41s local compute per run, API $0 (free route local-python)"
+compatibility: "Python 3.9+ (stdlib only)"
+paid_required: false
+own_route: local-python
+authored_by: agent:content
