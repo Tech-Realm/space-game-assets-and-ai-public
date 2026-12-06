@@ -9,7 +9,7 @@ Recorded by `lp pack check` in the TechRealm sandbox (lp 1.0.7). Re-run it yours
 checks:
   - name: demo-retarget
     description: "demo source anim retargeted onto a 1.5x rig: mid-frame pose error < 0.01 rad, animated skinned GLB exported"
-    run: "mkdir -p out && blender -b --python code/retarget.py -- out/rt.glb --demo && python3 ../tools/glbtool.py inspect out/rt.glb --need-anim --need-skin"
+    run: "mkdir -p out && blender -b --python code/retarget.py -- out/rt.glb --demo && python3 _shared/tools/glbtool.py inspect out/rt.glb --need-anim --need-skin"
     expect_exit: 0
     expect_regex: "max rotation error at mid frame: 0\\.00[\\s\\S]*EXPORTED .* OK[\\s\\S]*GLB OK"
     timeout: 300
